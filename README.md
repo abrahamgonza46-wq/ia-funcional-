@@ -2,25 +2,18 @@
 
 Repositorio público del proyecto personal CINELAB AI.
 
-## Estado
+## Descarga Android
+La compilación corregida se publica como artefacto de GitHub Actions con el nombre `CINELAB-AI-APK-v2`. Descarga el ZIP de la ejecución más reciente y abre el archivo APK que contiene.
 
-- Proyecto Android y servidor local publicados en este repositorio.
-- La fuente comprimida está almacenada en fragmentos en `source_parts/`; el flujo de GitHub Actions los reconstruye y comprueba su SHA-256 antes de compilar.
-- **APK de depuración compilada correctamente** el 19 de diciembre de 2026.
-
-## Descargar la APK
-
-Abre [la ejecución de compilación](https://github.com/abrahamgonza46-wq/ia-funcional-/actions/runs/50493901616) y descarga el artefacto `CINELAB-AI-debug-APK`. Dentro del ZIP está `app-debug.apk`. GitHub conserva el artefacto durante 14 días.
+La versión 0.2.0 usa un identificador de instalación nuevo para evitar conflictos con APK anteriores que tengan otra firma, y admite Android 6.0 o posterior.
 
 ## Qué necesita para generar vídeos
-
-La APK es la aplicación Android cliente. El asistente conversacional y el motor de vídeo se ejecutan en un ordenador del propietario:
+La APK es la aplicación Android cliente. El asistente conversacional y el motor de vídeo se ejecutan en un ordenador:
 - Ollama con el modelo local configurado.
-- ComfyUI y los modelos Wan 2.2 compatibles.
-- El móvil y el ordenador deben estar conectados a la misma red Wi-Fi y la app debe configurarse con la IP del ordenador y el token privado del servidor.
+- ComfyUI y modelos Wan 2.2 compatibles.
+- El móvil y el ordenador deben estar conectados a la misma red Wi-Fi; configura en la app la IP del ordenador y el token privado del servidor.
 
 La APK no contiene los modelos de IA ni genera vídeo de forma autónoma en el teléfono. El rendimiento y la cantidad de vídeos diarios dependen del hardware, la duración y la resolución.
 
 ## Privacidad
-
 Este repositorio es **público**: cualquiera puede ver el código. No subas tokens, contraseñas, bases de datos, conversaciones ni vídeos personales.
