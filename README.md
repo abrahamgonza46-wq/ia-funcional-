@@ -2,17 +2,16 @@
 
 Repositorio público del proyecto personal CINELAB AI.
 
-- **Código fuente completo:** [CINELAB_AI_Source.zip](./CINELAB_AI_Source.zip)
-- **Android:** aplicación WebView que contiene la interfaz de CINELAB.
-- **Asistente conversacional:** backend local con Ollama.
-- **Generación de vídeo:** integración local con ComfyUI y Wan 2.2; requiere los modelos y una GPU compatible.
+**Visibilidad verificada:** público. Cualquier persona puede abrir y consultar los archivos que se publiquen aquí.
 
-## Descargar la APK
+## Qué es el proyecto
 
-La compilación automática se inicia al subir cambios o manualmente desde **Actions → Build CINELAB Android APK → Run workflow**. Cuando termine correctamente, abre la ejecución y descarga el artefacto **CINELAB-AI-debug-APK**.
+CINELAB está planteado como una app Android con interfaz conversacional, backend local para el asistente y conexión a un motor local de generación de vídeo. Para generar vídeo de verdad necesita Ollama, ComfyUI, los modelos correspondientes y un ordenador con recursos suficientes.
 
-La APK generada es de depuración para pruebas e instalación personal; no es una versión firmada para Google Play.
+## Estado de esta publicación
 
-## Importante
+El repositorio está creado y es público. Todavía no contiene el paquete completo del código fuente ni una APK compilada. No hay una versión instalable publicada aquí por ahora.
 
-Este repositorio es público: cualquiera puede ver y descargar el código. No contiene el token privado, la base de datos ni los vídeos del usuario. La app Android no ejecuta los modelos pesados en el teléfono: se conecta al servidor local del ordenador. La generación real de vídeo depende de instalar Ollama, ComfyUI y los modelos compatibles en un equipo adecuado.
+## Privacidad
+
+No publiques tokens, contraseñas, bases de datos, conversaciones ni vídeos personales en este repositorio público.
