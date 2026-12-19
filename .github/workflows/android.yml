@@ -42,11 +42,14 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build debug APK
         working-directory: CINELAB_AI
         run: |
+          # API 36 is the available stable Android platform in this runner.
+          sed -i 's/compileSdk 37/compileSdk 36/' app/build.gradle
+          grep -q 'compileSdk 36' app/build.gradle
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleDebug
 
