@@ -77,19 +77,13 @@ jobs:
           java = Path("app/src/main/java/com/cinelab/ai/MainActivity.java")
           s = java.read_text()
           s = s.replace("import java.io.OutputStream;", "import java.io.OutputStream;\nimport java.io.File;\nimport java.io.FileOutputStream;")
-          old = """                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-                    if (uri == null) throw new IllegalStateException("No se pudo crear el archivo");
-                    try (OutputStream output = getContentResolver().openOutputStream(uri)) {
-                        if (output == null) throw new IllegalStateException("No se pudo abrir el archivo");
-                        output.write(bytes);
-                    }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        ContentValues done = new ContentValues();
-                        done.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                        getContentResolver().update(uri, done, null, null);
-                    }
-                    Toast.makeText(MainActivity.this, "Guardado en Descargas/CINELAB AI", Toast.LENGTH_LONG).show();"""
-          new = """                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+          start_marker = 'Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);'
+          end_marker = 'Toast.makeText(MainActivity.this, "Guardado en Descargas/CINELAB AI", Toast.LENGTH_LONG).show();'
+          start = s.index(start_marker)
+          start = s.rfind("\\n", 0, start) + 1
+          end = s.index(end_marker, start) + len(end_marker)
+          indent = "                    "
+          replacement = """                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
                         if (uri == null) throw new IllegalStateException("No se pudo crear el archivo");
                         try (OutputStream output = getContentResolver().openOutputStream(uri)) {
@@ -114,10 +108,8 @@ jobs:
                         }
                     }
                     Toast.makeText(MainActivity.this, "Guardado en Descargas/CINELAB AI", Toast.LENGTH_LONG).show();"""
-          if old not in s:
-              raise SystemExit("No se ha encontrado el bloque de guardado de origen; se cancela para no compilar una modificación parcial.")
-          s = s.replace(old, new)
-          java.write_text(s)
+          s = s[:start] + replacement + s[end:]
+          java.write_text(s)          java.write_text(s)
           PY
 
       - name: Build install-compatible APK
