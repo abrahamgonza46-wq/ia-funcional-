@@ -80,7 +80,7 @@ jobs:
           start_marker = 'Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);'
           end_marker = 'Toast.makeText(MainActivity.this, "Guardado en Descargas/CINELAB AI", Toast.LENGTH_LONG).show();'
           start = s.index(start_marker)
-          start = s.rfind("\\n", 0, start) + 1
+          start = s.rfind("\n", 0, start) + 1
           end = s.index(end_marker, start) + len(end_marker)
           indent = "                    "
           replacement = """                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -109,7 +109,7 @@ jobs:
                     }
                     Toast.makeText(MainActivity.this, "Guardado en Descargas/CINELAB AI", Toast.LENGTH_LONG).show();"""
           s = s[:start] + replacement + s[end:]
-          java.write_text(s)          java.write_text(s)
+          java.write_text(s)
           PY
 
       - name: Build install-compatible APK
